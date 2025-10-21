@@ -9,7 +9,6 @@ _logger = logging.getLogger(__name__)
 
 SECRET_TOKEN = "test"
 DEFAULT_AGENT_NAME = "test"
-
 ACTIVE_REQUESTS = {}
 LOCK = threading.Lock()
 
@@ -35,7 +34,9 @@ class AIWebhookMinimal(http.Controller):
                 payload = {}
 
             prompt = payload.get("prompt") or payload.get("message") or ""
+            phone_number = payload.get("phone") or payload.get("mobile")
             agent_name = payload.get("agent_name", DEFAULT_AGENT_NAME)
+            channel = payload.get("channel") 
 
             if not prompt:
                 return Response(status=204)
@@ -45,11 +46,11 @@ class AIWebhookMinimal(http.Controller):
             with LOCK:
                 ACTIVE_REQUESTS[agent_name] = request_id
 
-            time.sleep(0.05)  
+            time.sleep(0.05)
             with LOCK:
                 if ACTIVE_REQUESTS.get(agent_name) != request_id:
                     _logger.info(f"🔸 Ignored early request for {agent_name}")
-                    return Response(status=204)  
+                    return Response(status=204)
 
             admin_user = request.env['res.users'].sudo().search([('login', '=', 'admin')], limit=1)
             env = request.env(user=admin_user.id if admin_user else SUPERUSER_ID)
@@ -58,8 +59,19 @@ class AIWebhookMinimal(http.Controller):
             if not ai_agent:
                 return Response(status=204)
 
+            context_data = {}
+            if phone_number:
+                context_data["phone"] = phone_number
+            if channel:
+                context_data["channel"] = channel  
+
             try:
-                result = ai_agent.get_direct_response(prompt=prompt)
+                if phone_number:
+                    prompt = f"[Phone: {phone_number}]\n{prompt}"
+                if channel:
+                    prompt = f"[Channel: {channel}]\n{prompt}"  
+
+                result = ai_agent.get_direct_response(prompt=prompt)                
                 reply = result[0] if isinstance(result, (list, tuple)) and result else str(result or "")
             except Exception as e:
                 _logger.exception("AI response failed: %s", e)
