@@ -7,9 +7,11 @@
     'author': 'Megaerp Team',
     'website': 'https://megaerp.ir',
     'category': 'Hidden',
-    'depends': ['mail', 'ai'],
+    'depends': ['mail', 'ai', 'ai_app'],
     'demo': [],
-    "data": [],
+    "data": [
+        'views/ai_agent_views.xml',
+    ],
     'icon': '',
     'web_icon': '',
     'application': False,

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="ai_agent_view_form_hybrid" model="ir.ui.view">
+        <field name="name">ai.agent.form.hybrid</field>
+        <field name="model">ai.agent</field>
+        <field name="inherit_id" ref="ai_app.ai_agent_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//sheet/group[2]" position="after">
+                <group>
+                    <field name="telephony_ai"/>
+                </group>
+            </xpath>
+            <xpath expr="//page[@name='ai_agent_sources']" position="after">
+                <page string="Telephony AI" name="telephony_ai" invisible="not telephony_ai">
+                    <group>
+                        <field name="t_livekit_url"/>
+                        <field name="t_livekit_api_secret" widget="password"/>
+                    </group>
+
+                    <group>
+                        <field name="t_odoo_chat_url"/>
+                        <field name="t_odoo_token"/>
+                    </group>
+
+                    <group>
+                        <field name="t_greeting"/>
+                        <field name="t_voice_type" widget="radio"/>
+                    </group>
+
+                    <group>
+                        <button string="Create Telephony Config File" type="object" name="action_generate_telephony_file" class="btn-primary"/>
+                    </group>
+
+                </page>
+
+            </xpath>
+
+        </field>
+    </record>
+</odoo>
