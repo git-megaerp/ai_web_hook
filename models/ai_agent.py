@@ -14,6 +14,8 @@ class AIAgentTelephony(models.Model):
     t_odoo_chat_url = fields.Char(string="Odoo Chat Webhook URL")
     t_odoo_token = fields.Char(string="Odoo Auth Token")
     t_greeting = fields.Char(string="Greeting Message", default="سلام! من دستیار صوتی Mega ERP هستم.")
+    t_username = fields.Char(string="User Name", default="mega_agent")
+    t_password = fields.Char(string="Password", default="123456")
 
     t_livekit_api_secret = fields.Char(
         string="LiveKit API Secret",
@@ -49,7 +51,7 @@ class AIAgentTelephony(models.Model):
 
         for rec in self:
             try:
-                url = "http://localhost:5000/update_config"
+                url = "http://192.168.13.101:31768/update_config"
                 payload = {
                     "livekit_url": rec.t_livekit_url,
                     "livekit_secret": rec.t_livekit_api_secret,
@@ -57,7 +59,9 @@ class AIAgentTelephony(models.Model):
                     "odoo_token": rec.t_odoo_token,
                     "greeting": rec.t_greeting,
                     "voice_type": rec.t_voice_type,
-                    "token": rec.t_odoo_token
+                    "token": rec.t_odoo_token,
+                    "username": rec.t_username,
+                    "password": rec.t_password
 
                 }
                 requests.post(url, json=payload, timeout=5)

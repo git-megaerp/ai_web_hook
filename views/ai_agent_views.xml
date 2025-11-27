@@ -18,6 +18,8 @@
                     </group>
 
                     <group>
+                        <field name="t_username"/>
+                        <field name="t_password"/>
                         <field name="t_odoo_chat_url"/>
                         <field name="t_odoo_token"/>
                     </group>
