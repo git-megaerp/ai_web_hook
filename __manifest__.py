@@ -5,7 +5,7 @@
     'license': 'LGPL-3',
     'summary': """This module adds support for External Megaerp AI.""",
     'author': 'Megaerp Team',
-    'website': 'https://megaerp.ir',
+    'website': 'https://megaerp.co',
     'category': 'Hidden',
     'depends': ['mail', 'ai', 'ai_app'],
     'demo': [],
